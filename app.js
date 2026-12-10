@@ -9,14 +9,17 @@ const MAX_FOTOS = 5, MAX_MB = 5, FORMATOS = ['image/jpeg', 'image/png'];
 const SITUACOES = ['aguardando sinal', 'em produção', 'pronto', 'entregue'];
 
 // ---------- dados ----------
-const CHAVES = { produtos: 'macprint3d.produtos', pedidos: 'macprint3d.pedidos', solicitacoes: 'macprint3d.solicitacoes' };
+const CHAVES = { produtos: 'macprint3d.v2.produtos', pedidos: 'macprint3d.v2.pedidos', solicitacoes: 'macprint3d.v2.solicitacoes' };
 
-const PRODUTOS_EXEMPLO = [
-  { id: 1, nome: 'Vaso decorativo geométrico', descricao: 'Vaso facetado para plantas pequenas.', material: 'Filamento PLA', preco: 45, prazo: 5, icone: '🏺', ativo: true },
-  { id: 2, nome: 'Luminária lua', descricao: 'Luminária com textura de lua, luz amarela.', material: 'Filamento PLA', preco: 89, prazo: 7, icone: '🌙', ativo: true },
-  { id: 3, nome: 'Miniatura colecionável', descricao: 'Personagem em resina, pintado à mão.', material: 'Resina, pintada à mão', preco: 120, prazo: 10, icone: '🧸', ativo: true },
-  { id: 4, nome: 'Porta-canetas personalizado', descricao: 'Com o nome que você escolher.', material: 'Filamento PLA', preco: 35, prazo: 4, icone: '✏️', ativo: true },
-  { id: 5, nome: 'Chaveiro gatinho', descricao: 'Produto desativado, para teste (não aparece no catálogo).', material: 'Filamento PLA', preco: 15, prazo: 3, icone: '🐱', ativo: false }
+const PRODUTOS_EXEMPLO = [ // produtos reais da Cyberthamys 3D; preços marcados com * são de exemplo (ver LEIAME)
+  { id: 1, nome: 'Kit Crochê Natalino 3D', descricao: '3 bonequinhos de Natal com textura de crochê + uma bandeja.', material: 'Filamento PLA', preco: 59.90, prazo: 7, icone: '🎄', foto: 'img/produtos/kit-croche-natalino.jpg', ativo: true },
+  { id: 2, nome: 'Bonequinho natalino avulso', descricao: 'Monte seu kit: quebra-nozes, elfo, gnomo, presente, Jesus, anjinho, pinguim ou urso polar. Cerca de 7 cm.', material: 'Filamento PLA', preco: 16.00, prazo: 5, icone: '🎅', foto: 'img/produtos/bonequinho-natalino.jpg', ativo: true },
+  { id: 3, nome: 'Árvore de Natal porta-botton', descricao: 'Árvore decorativa com moldura para a sua foto.', material: 'Filamento PLA', preco: 40.90, prazo: 5, icone: '🎄', ativo: true },
+  { id: 4, nome: 'Enfeite com botton para árvore', descricao: 'Enfeite em forma de presente, com a sua foto.', material: 'Filamento PLA', preco: 21.90, prazo: 4, icone: '🎁', ativo: true },
+  { id: 5, nome: 'Sagrada Família', descricao: 'Peça decorativa de presépio, em branco e marrom.', material: 'Filamento PLA', preco: 89.90, prazo: 7, icone: '⭐', foto: 'img/produtos/sagrada-familia.jpg', ativo: true },
+  { id: 6, nome: 'Boneco personalizado estilo Funko', descricao: 'Feito a partir da sua foto, pintado à mão.', material: 'Filamento PLA, pintado à mão', preco: 149.90, prazo: 15, icone: '🧍', foto: 'img/produtos/boneco-personalizado.jpg', ativo: true },
+  { id: 7, nome: 'Casinha do Snoopy com Woodstock', descricao: 'Peça decorativa colecionável.', material: 'Filamento PLA', preco: 129.90, prazo: 10, icone: '🏠', foto: 'img/produtos/casinha-snoopy.jpg', ativo: true },
+  { id: 8, nome: 'Chaveiro gatinho', descricao: 'Produto desativado, para teste (não aparece no catálogo).', material: 'Filamento PLA', preco: 15, prazo: 3, icone: '🐱', ativo: false }
 ];
 
 function carregar(tipo) {
@@ -39,6 +42,9 @@ const dataBR = iso => iso ? iso.split('-').reverse().join('/') : '—';
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const hoje = () => new Date().toISOString().slice(0, 10);
 const logado = () => sessionStorage.getItem('macprint3d.vendedora') === 'sim';
+const fotoProduto = (p, cls = 'foto') => p.foto
+  ? `<div class="${cls}"><img src="${esc(p.foto)}" alt="${esc(p.nome)}" loading="lazy"></div>`
+  : `<div class="${cls}">${esc(p.icone)}</div>`;
 const classeSituacao = s => ({ 'aguardando sinal': 'sinal', 'em produção': 'producao', 'pronto': 'pronto' }[s] || '');
 
 function faltando(dados, campos) {
@@ -64,7 +70,7 @@ function telaCatalogo() {
   <div class="grade">
     ${ativos.length ? ativos.map(p => `
       <div class="card">
-        <div class="foto">${esc(p.icone)}</div>
+        ${fotoProduto(p)}
         <b>${esc(p.nome)}</b>
         <div class="meta">${esc(p.descricao)}</div>
         <div class="meta">${esc(p.material)} · produção em ${p.prazo} dias</div>
@@ -82,7 +88,7 @@ function telaEncomendar(id) {
   return `
   <h1>Encomendar produto</h1>
   <div class="resumo-produto">
-    <div class="foto">${esc(p.icone)}</div>
+    ${fotoProduto(p)}
     <div><b>${esc(p.nome)}</b><div class="meta">${esc(p.material)} · produção em ${p.prazo} dias</div><div class="preco">${real(p.preco)} cada</div></div>
   </div>
   <form id="form-encomenda" data-produto="${p.id}" novalidate>

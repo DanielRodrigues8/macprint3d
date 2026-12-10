@@ -53,7 +53,10 @@ UC02 — Solicitar orçamento de peça personalizada
    como o cliente vê (valor, prazo e forma de pagamento).
 
 Dados fictícios disponíveis:
-- 5 produtos de exemplo (4 ativos e 1 desativado, o "Chaveiro gatinho").
+- Catálogo com 7 produtos reais da Cyberthamys 3D, mais 1 desativado para teste ("Chaveiro gatinho").
+  Os preços do Kit Crochê, do bonequinho avulso, da árvore porta-botton e do enfeite são os da vendedora;
+  os da Sagrada Família, do boneco estilo Funko e da casinha do Snoopy, e todos os prazos, são de exemplo.
+  Fotos dos produtos cedidas pela cliente.
 - Senha de demonstração do painel da vendedora: cyber3d
 - Para voltar ao estado inicial, clique em "Restaurar dados de exemplo", no rodapé.
 - Use nomes e telefones fictícios nos testes, por exemplo: Ana Teste, (31) 99999-0000.
@@ -63,7 +66,7 @@ Dados fictícios disponíveis:
 - Os dados ficam salvos só no navegador em que foram criados (localStorage). Por isso o link do orçamento
   só abre o orçamento no mesmo navegador; numa versão real, os dados ficariam em um servidor.
 - O acesso ao painel usa uma senha fixa de demonstração, não uma autenticação completa.
-- Os produtos usam ícones no lugar de fotos reais.
+- Produtos novos cadastrados pelo painel usam um ícone, sem upload de foto.
 - Fora do escopo do MVP: pagamento online, cálculo automático do preço, aprovação do orçamento pelo
   cliente dentro do sistema (RF09), consulta do pedido pelo cliente (RF10), registro de material e
   tempo de impressão (RF11) e divulgação em redes sociais.
