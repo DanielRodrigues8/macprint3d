@@ -4,19 +4,27 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>MacPrint 3D — Cyberthamys 3D</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Quicksand:wght@500;600;700&display=swap">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
 <header class="topo">
-  <a href="#/" class="marca">Cyberthamys <span>3D</span></a>
+  <a href="#/" class="marca">
+    <img src="img/avatar.png" alt="" width="44" height="44">
+    <span>Cyberthamys <b>3D</b></span>
+  </a>
   <nav>
-    <a href="#/">Catálogo</a>
-    <a href="#/orcamento">Peça personalizada</a>
-    <a href="#/painel" class="painel-link">Painel da vendedora</a>
+    <a href="#/" data-rota="catalogo">Catálogo</a>
+    <a href="#/orcamento" data-rota="orcamento">Peça personalizada</a>
+    <a href="#/painel" data-rota="painel" class="nav-painel">Painel da vendedora</a>
   </nav>
 </header>
 <main id="app"></main>
-<footer class="rodape">MacPrint 3D · protótipo acadêmico (CSI485 — UFOP) · dados fictícios</footer>
+<footer class="rodape">
+  MacPrint 3D · MVP acadêmico (CSI485 — UFOP 2026/2) · dados fictícios
+  <button type="button" id="restaurar" class="link">Restaurar dados de exemplo</button>
+</footer>
 <script src="app.js"></script>
 </body>
 </html>

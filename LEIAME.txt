@@ -1,0 +1,73 @@
+SISTEMA: MacPrint 3D
+CLIENTE: Thamiris Souza, vendedora autônoma de impressão 3D (Cyberthamys 3D)
+EQUIPE: Daniel Rodrigues Martins
+DISCIPLINA: CSI485 — Engenharia de Software I — 2026/2
+
+-- ACESSO E INSTALAÇÃO --
+
+Repositório: https://github.com/DanielRodrigues8/macprint3d   (versão avaliada: tag mvp)
+Acesso ao MVP: abrir o arquivo index.html no navegador (não precisa de servidor nem de instalação).
+
+Requisitos de software e hardware:
+- Qualquer computador ou celular com navegador atualizado (Chrome, Edge ou Firefox).
+- Internet não é obrigatória. Com internet, o site usa a fonte da marca; sem ela, usa a fonte padrão.
+
+Passo a passo:
+1. Baixe o repositório: no GitHub, clique em "Code" > "Download ZIP" e descompacte
+   (ou: git clone https://github.com/DanielRodrigues8/macprint3d.git).
+2. Abra a pasta macprint3d e dê dois cliques em index.html.
+3. O site abre no catálogo, já com produtos de exemplo.
+
+-- COMO TESTAR --
+
+Casos de uso implementados:
+- UC01 — Vender pelo catálogo (RF01, RF02, RF03, RF07, RF08, RF12)
+- UC02 — Solicitar orçamento de peça personalizada (RF04, RF05, RF06)
+
+Roteiro sugerido para o avaliador:
+
+UC01 — Vender pelo catálogo
+1. No catálogo, veja preço, prazo e forma de pagamento de cada produto e clique em "Encomendar" em um deles.
+2. Clique em "Confirmar encomenda" sem preencher nada: o sistema indica os campos que faltam (extensão 5a).
+3. Coloque quantidade 0: o sistema recusa (extensão 5b).
+4. Preencha quantidade, cor, nome, WhatsApp e data desejada e confirme: aparece o número do pedido,
+   o total e o valor do sinal de 50%.
+5. Clique em "Painel da vendedora" e entre com a senha de demonstração: cyber3d
+6. Na aba "Pedidos por data", o pedido aparece agrupado pela data de entrega, como "aguardando sinal".
+7. Clique em "Mudar para em produção" antes de registrar o sinal: o sistema impede (extensão 13a).
+8. Clique em "Registrar sinal recebido" e depois em "Mudar para em produção": a situação muda.
+   Os botões seguintes levam o pedido a "pronto" e "entregue" (entregues saem da lista).
+9. Na aba "Gerir catálogo", adicione um produto, edite outro e desative um terceiro.
+   Volte ao catálogo: o novo produto aparece e o desativado some.
+
+UC02 — Solicitar orçamento de peça personalizada
+1. Clique em "Peça personalizada".
+2. Clique em "Pedir orçamento" sem preencher nada: o sistema indica os campos que faltam (extensão 3a).
+3. Preencha a ideia, a data, o nome e o WhatsApp e tente enviar sem foto, com uma foto que não seja
+   JPG/PNG, com mais de 5 fotos ou com uma foto maior que 5 MB: o sistema recusa e explica (extensão 3b).
+4. Anexe de 1 a 5 fotos JPG ou PNG e envie: aparece a confirmação.
+5. No painel da vendedora, aba "Orçamentos", a solicitação aparece com as fotos, da mais antiga para a mais nova.
+6. Clique em "Enviar orçamento" sem valor ou sem prazo: o sistema impede (extensão 8a).
+7. Informe valor e prazo e envie: o orçamento passa para "Orçamentos enviados".
+8. "Enviar link pelo WhatsApp" abre a mensagem pronta com o link; "Ver como o cliente" mostra o orçamento
+   como o cliente vê (valor, prazo e forma de pagamento).
+
+Dados fictícios disponíveis:
+- 5 produtos de exemplo (4 ativos e 1 desativado, o "Chaveiro gatinho").
+- Senha de demonstração do painel da vendedora: cyber3d
+- Para voltar ao estado inicial, clique em "Restaurar dados de exemplo", no rodapé.
+- Use nomes e telefones fictícios nos testes, por exemplo: Ana Teste, (31) 99999-0000.
+
+-- LIMITAÇÕES CONHECIDAS --
+
+- Os dados ficam salvos só no navegador em que foram criados (localStorage). Por isso o link do orçamento
+  só abre o orçamento no mesmo navegador; numa versão real, os dados ficariam em um servidor.
+- O acesso ao painel usa uma senha fixa de demonstração, não uma autenticação completa.
+- Os produtos usam ícones no lugar de fotos reais.
+- Fora do escopo do MVP: pagamento online, cálculo automático do preço, aprovação do orçamento pelo
+  cliente dentro do sistema (RF09), consulta do pedido pelo cliente (RF10), registro de material e
+  tempo de impressão (RF11) e divulgação em redes sociais.
+
+-- CONTATO --
+
+Daniel Rodrigues Martins — daniel.rm@aluno.ufop.edu.br
