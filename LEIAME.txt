@@ -13,10 +13,13 @@ Requisitos de software e hardware:
 - Internet não é obrigatória. Com internet, o site usa a fonte da marca; sem ela, usa a fonte padrão.
 
 Passo a passo:
-1. Baixe o repositório: no GitHub, clique em "Code" > "Download ZIP" e descompacte
+1. Baixe o repositório: no GitHub, clique em "Code" > "Download ZIP"
    (ou: git clone https://github.com/DanielRodrigues8/macprint3d.git).
-2. Abra a pasta macprint3d e dê dois cliques em index.html.
-3. O site abre no catálogo, já com produtos de exemplo.
+2. IMPORTANTE: extraia o ZIP antes de abrir (no Windows: botão direito no arquivo > "Extrair tudo").
+   Se abrir o index.html de dentro do ZIP, o navegador não encontra os outros arquivos
+   e a página aparece sem cores, sem imagens e sem catálogo.
+3. Abra a pasta extraída (macprint3d-main) e dê dois cliques em index.html.
+4. O site abre no catálogo, já com produtos de exemplo.
 
 -- COMO TESTAR --
 
